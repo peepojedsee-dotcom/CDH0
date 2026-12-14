@@ -1,0 +1,15 @@
+{
+  "name": "heart-duel-discord",
+  "version": "1.0.0",
+  "description": "Discord Activity server for Heart Duel (OAuth token exchange + multiplayer rooms over WebSocket)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  }
+}
