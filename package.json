@@ -1,3 +1,0 @@
-{"name":"heart-duel-discord","version":"1.0.0","private":true,"main":"server.js",
-"scripts":{"start":"node server.js","postinstall":"esbuild node_modules/@discord/embedded-app-sdk/output/index.mjs --bundle --format=esm --minify --outfile=public/sdk.js"},
-"dependencies":{"@discord/embedded-app-sdk":"^1.9.0","esbuild":"^0.21.5","ws":"^8.18.0"},"engines":{"node":">=18"}}
