@@ -1,17 +1,7 @@
-# Heart Duel – ออนไลน์สำหรับ Discord
+# เกม
 
-## ไฟล์
-อัปทุกไฟล์ไว้ชั้นนอกสุดของ repo: `index.html`, `data*.js`, `server.js`, `sdk.js`, `package.json`, `README.md`
+- `index.html` หน้าเกมและโค้ด
+- `data1.js` ถึง `data10.js` ข้อมูลสื่อของเกม
 
-## ติดตั้ง (เช่น Render / Railway)
-- Build: `npm install`
-- Start: `npm start`
-- ตัวแปร: `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` (ห้ามใส่ Secret ลงในไฟล์)
-
-## Discord Developer Portal
-1. OAuth2 → เพิ่ม Redirect `https://127.0.0.1`
-2. Activities → URL Mappings: `/` → โดเมนของเซิร์ฟเวอร์ (ไม่ต้องมี https://)
-3. Activities → Settings → เปิด Enable Activities
-
-## ข้อมูลผู้เล่น
-เพื่อนและแชทเก็บใน `db.json` บนเซิร์ฟเวอร์ ถ้าโฮสต์ล้างดิสก์ตอนรีสตาร์ต ข้อมูลจะหาย
+## วิธีอัปขึ้น GitHub
+อัปทั้ง 12 ไฟล์ไว้โฟลเดอร์เดียวกัน ทับไฟล์เดิมทั้งหมดพร้อมกัน และห้ามเปลี่ยนชื่อไฟล์
