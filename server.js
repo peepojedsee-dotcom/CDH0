@@ -18,7 +18,11 @@ function loadFile(name, fix) {
   return { buf, gz: zlib.gzipSync(buf, { level: 6 }), etag: '"' + crypto.createHash('sha1').update(buf).digest('hex').slice(0, 20) + '"' };
 }
 const FILES = {
-  '/': ['index.html', 'text/html; charset=utf-8', 'no-cache', t => CID ? t.replace('YOUR_DISCORD_CLIENT_ID', CID) : t],
+  '/': ['index.html', 'text/html; charset=utf-8', 'no-cache', t => {
+    // ใส่เลขรุ่นให้ไฟล์ใหญ่ เปิดเกมครั้งต่อไปไม่ต้องโหลดใหม่
+    t = t.replace(/(src|href)="(data1\.js|data2\.js|fonts\.css)"/g, (m, a, n) => `${a}="${n}?v=${(cache[n] || (cache[n] = loadFile(n))).etag.slice(1, 9)}"`);
+    return CID ? t.replace('YOUR_DISCORD_CLIENT_ID', CID) : t;
+  }],
   '/sdk.js': ['sdk.js', 'text/javascript; charset=utf-8', 'public, max-age=3600'],
   '/fonts.css': ['fonts.css', 'text/css; charset=utf-8', 'no-cache'],
   '/data1.js': ['data1.js', 'text/javascript; charset=utf-8', 'no-cache'],
@@ -29,7 +33,7 @@ const cache = {};
 function serve(req, res, key) {
   const [name, type, cc, fix] = FILES[key];
   const f = cache[name] || (cache[name] = loadFile(name, fix));
-  const h = { 'Content-Type': type, 'Cache-Control': cc, ETag: f.etag, Vary: 'Accept-Encoding' };
+  const h = { 'Content-Type': type, 'Cache-Control': req.url.includes('v=' + f.etag.slice(1, 9)) ? 'public, max-age=31536000, immutable' : cc, ETag: f.etag, Vary: 'Accept-Encoding' };
   if (req.headers['if-none-match'] === f.etag) { res.writeHead(304, h); return res.end(); }
   const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   if (gz) h['Content-Encoding'] = 'gzip';
