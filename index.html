@@ -1551,10 +1551,14 @@ body.bz #bub{left:50%!important;right:auto!important;top:100px!important;width:m
 body.bz #bub:not(.on){transform:translateX(-50%) scale(.6)}body.bz #bub.on{transform:translateX(-50%) scale(1)}body.bz #bub:after{display:none}
 body.bz #chat.chn{width:222px}body.bz #chat.chn #ci{font-size:12px}
 #msg:empty{visibility:hidden}
-#frame{will-change:transform}#frame .fg{animation-timing-function:steps(12)}
-body.t2 #t2hud span{animation-timing-function:steps(45)}
-.seat{contain:layout style}#log{overscroll-behavior:contain;contain:content}
+#log{overscroll-behavior:contain}
+body.ovl #table>:not(.ovt),body.ovl #table>:not(.ovt) *,body.ovl #table>:not(.ovt) *::before,body.ovl #table>:not(.ovt) *::after{animation-play-state:paused!important}
+body.inmenu #frame{display:none}
+#pfd{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
+<script id="lag-fix">setInterval(()=>{const T=document.getElementById('table');if(!T)return;let top=null;
+for(const e of T.children){const on=e.matches('.zo,#hub,#shp,#lib,#sel,#pfd')&&e.getClientRects().length>0;e.classList.toggle('ovt',on);if(on)top=e}
+document.body.classList.toggle('ovl',!!top);const m=document.getElementById('menu');document.body.classList.toggle('inmenu',!!m&&m.getClientRects().length>0)},200)</script>
 </body></html>
 
 <style id="brief2">
