@@ -6026,3 +6026,23 @@ const _m=window.showMenu;window.showMenu=function(){HDR.on=0;close();const r=_m.
 <style id="discord-flicker-fix">.tw{isolation:isolate;contain:paint}.tw .trow{will-change:auto}
 /* เมนูบังโต๊ะอยู่: ไม่ต้องวาดของข้างหลัง (ลดอาการกระพริบบนมือถือ) */
 #table:has(>:is(#menu,#sel,#lib,#room):is([style*="display: block"],[style*="display: flex"]))>:is(.quad,#frame,#dealer,#rdb,#hud,#msg,#hand,#ctl,#s0,#s1,#s2,#s3){visibility:hidden!important}</style>
+<script id="hd-smooth">
+/* สลับแท็บในหน้าแต่งตัว: ไม่เล่นแอนิเมชันเปิดหน้าซ้ำ (แผงจึงไม่หายวับ) */
+(()=>{const s=document.getElementById('sel');if(!s||!s.getAnimations)return;let was=false;
+new MutationObserver(list=>{const on=s.style.display!=='none'&&!!s.querySelector('.sl');
+if(on&&was&&list.some(m=>m.addedNodes.length))for(const a of s.getAnimations({subtree:true}))
+if(/^(nsL|nsR|nsU|nlUp)$/.test(a.animationName)&&a.effect.getTiming().iterations!==Infinity)a.finish();
+was=on}).observe(s,{childList:true,subtree:true,attributes:true,attributeFilter:['style']})})();
+</script>
+<script id="hd-idle">
+/* พักแอนิเมชันวนซ้ำที่มองไม่เห็น แล้วเล่นต่อทันทีเมื่อกลับมาเห็น (ภาพบนจอเหมือนเดิม) */
+(()=>{if(!document.getAnimations||!Element.prototype.checkVisibility)return;const mine=new Set();
+const V={visibilityProperty:true,checkVisibilityCSS:true},O={opacityProperty:true,checkOpacity:true,...V};
+const tick=()=>{if(document.hidden)return;
+for(const a of new Set([...document.getAnimations(),...mine])){const f=a.effect,e=f&&f.target;
+if(!e||!e.isConnected||!a.animationName){mine.delete(a);continue}
+if(f.getTiming().iterations!==Infinity||f.getKeyframes().some(k=>'visibility' in k))continue;
+const off=!e.checkVisibility(V)||(e.parentElement&&!e.parentElement.checkVisibility(O));
+if(off&&a.playState==='running'){a.pause();mine.add(a)}else if(!off&&mine.has(a)){a.play();mine.delete(a)}}};
+setInterval(tick,400);addEventListener('click',()=>requestAnimationFrame(tick),true)})();
+</script>
